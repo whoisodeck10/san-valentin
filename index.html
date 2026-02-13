@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Diana Laura 💖</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:'Comic Sans MS', cursive;
+    background:linear-gradient(135deg,#ff9ecf,#ff69b4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    color:white;
+}
+
+.pantalla{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    animation:fade 1s ease-in-out;
+}
+
+@keyframes fade{
+    from{opacity:0;transform:scale(0.8);}
+    to{opacity:1;transform:scale(1);}
+}
+
+h1{
+    font-size:2.5rem;
+    text-shadow:2px 2px 15px #ff1493;
+}
+
+button{
+    padding:15px 40px;
+    font-size:1.2rem;
+    border-radius:30px;
+    border:none;
+    margin:15px;
+    cursor:pointer;
+    transition:.3s;
+    position:relative;
+}
+
+.si{
+    background:#ff1493;
+    color:white;
+}
+
+.no{
+    background:white;
+    color:#ff1493;
+    position:absolute;
+}
+
+img{
+    width:250px;
+    margin-top:20px;
+}
+
+.teamo{
+    position:absolute;
+    font-size:20px;
+    animation:flotar 4s linear forwards;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div id="inicio" class="pantalla" style="display:flex;">
+<h1>Presiona cualquier tecla... 💖</h1>
+<h2>José Armando tiene algo muy importante que preguntarte...</h2>
+</div>
+
+<div id="pregunta" class="pantalla">
+<h1>¿Diana Laura, quieres ser mi San Valentín? 💘</h1>
+
+<div style="position:relative;height:150px;width:300px;">
+<button class="si" id="btnSi">Sí 💕</button>
+<button class="no" id="btnNo">No 😢</button>
+</div>
+
+<div id="resultado"></div>
+</div>
+
+<script>
+let btnNo=document.getElementById("btnNo");
+let btnSi=document.getElementById("btnSi");
+let size=1;
+
+function mostrarPregunta(){
+document.getElementById("inicio").style.display="none";
+document.getElementById("pregunta").style.display="flex";
+}
+
+document.addEventListener("keydown",mostrarPregunta);
+document.addEventListener("click",function(e){
+if(e.target.id==="inicio"){mostrarPregunta();}
+});
+
+// BOTÓN NO SE ESCAPA 😈
+btnNo.addEventListener("mouseover",function(){
+let x=Math.random()*200;
+let y=Math.random()*100;
+btnNo.style.left=x+"px";
+btnNo.style.top=y+"px";
+
+size+=0.15;
+btnSi.style.transform="scale("+size+")";
+});
+
+// SI 💖
+btnSi.addEventListener("click",function(){
+document.getElementById("resultado").innerHTML=`
+<h2>💖 ¡Me haces el hombre más feliz del mundo! 💖</h2>
+<h3>Gracias por hacer mi vida más hermosa 💕</h3>
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+<h2>Con amor, José Armando 💌</h2>
+`;
+lluviaTeAmo();
+});
+
+// LLUVIA DE TE AMO
+function lluviaTeAmo(){
+for(let i=0;i<50;i++){
+let texto=document.createElement("div");
+texto.classList.add("teamo");
+texto.innerHTML="💖 Te amo Diana 💖";
+texto.style.left=Math.random()*100+"vw";
+texto.style.fontSize=(Math.random()*20+15)+"px";
+document.body.appendChild(texto);
+setTimeout(()=>{texto.remove();},4000);
+}
+}
+</script>
+
+</body>
+</html>
